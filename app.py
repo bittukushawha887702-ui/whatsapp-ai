@@ -1,3 +1,5 @@
+import os
+echo flask > requirements.txt
 from flask import Flask, request
 import sqlite3
 
@@ -56,5 +58,10 @@ def home():
         {items}
     </ul>
     """
+import os
 
-app.run(host="0.0.0.0", port=5000)
+app.run(
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", 5000))
+)
+
